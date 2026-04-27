@@ -1,0 +1,7 @@
+Coverage Policy: Aetna
+
+Drug X requires prior authorization.
+
+Coverage approved only after failure of first-line therapy.
+
+Drug Y moved to Tier 3 formulary.
