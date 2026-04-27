@@ -1,0 +1,15 @@
+{
+  "Records": [
+    {
+      "eventName": "ObjectCreated:Put",
+      "s3": {
+        "bucket": {
+          "name": "payer-policy-bucket"
+        },
+        "object": {
+          "key": "coverage_policy_Aetna_2026Q1.pdf"
+        }
+      }
+    }
+  ]
+}
