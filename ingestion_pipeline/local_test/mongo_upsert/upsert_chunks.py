@@ -1,6 +1,8 @@
 import os
 from dotenv import load_dotenv
 from pymongo import MongoClient
+from ingestion_pipeline.local_test.metadata.parse_metadata import parse_metadata
+from datetime import datetime, timezone
 
 load_dotenv()
 
@@ -13,9 +15,11 @@ db = client["payer_policy_rag"]
 collection = db["policy_embeddings"]
 
 
+
 def upsert_chunks(source, chunks, embeddings):
 
     upsert_count = 0
+    metadata = parse_metadata(source)
 
     for i, chunk in enumerate(chunks):
 
@@ -23,10 +27,12 @@ def upsert_chunks(source, chunks, embeddings):
             "source": source,
             "chunk_id": f"{source}_chunk_{i}",
 
-            "document_type": "coverage_policy",
-            "payer": "Aetna",
-            "effective_date": "2026-Q1",
+            "document_type": metadata["document_type"],
+            "payer": metadata["payer"],
+            "effective_date": metadata["effective_date"],
 
+            "version": metadata["effective_date"],
+            "updated_at": datetime.now(timezone.utc).isoformat(),
             "text": chunk,
             "embedding": embeddings[i]
         }
